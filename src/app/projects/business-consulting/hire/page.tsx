@@ -18,9 +18,39 @@ export default function HireBusinessConsulting() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Your consultation request has been submitted. We'll contact you within 24 hours!");
+    setIsSubmitting(true);
+    
+    try {
+      const response = await fetch('/api/business-consulting', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(form),
+      });
+
+      if (response.ok) {
+        alert("Your consultation request has been submitted. We'll contact you within 24 hours!");
+        setForm({
+          name: "",
+          email: "",
+          phone: "",
+          businessStage: "",
+          service: "",
+          message: "",
+        });
+      } else {
+        alert("Failed to submit form. Please try again.");
+      }
+    } catch (error) {
+      alert("Failed to submit form. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -181,11 +211,12 @@ export default function HireBusinessConsulting() {
             </ul>
           </div>
 
-          <button
+           <button
             type="submit"
-            className="w-full py-4 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold hover:from-blue-700 hover:to-cyan-700 transition text-lg shadow-lg"
+            disabled={isSubmitting}
+            className="w-full py-4 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold hover:from-blue-700 hover:to-cyan-700 transition text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Submit Consultation Request
+            {isSubmitting ? 'Submitting...' : 'Submit Consultation Request'}
           </button>
 
           <p className="text-gray-400 text-center text-sm">
