@@ -7,6 +7,10 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    
+    // Prevent multiple submissions
+    if (isSubmitting) return;
+    
     setIsSubmitting(true);
     
     const formData = new FormData(e.currentTarget);
@@ -15,6 +19,8 @@ export default function Contact() {
       email: formData.get('email'),
       message: formData.get('message'),
     };
+    
+    let success = false;
     
     try {
       const response = await fetch('/api/contact', {
@@ -25,17 +31,26 @@ export default function Contact() {
         body: JSON.stringify(formDataObject),
       });
 
-      if (!response.ok) {
-        throw new Error('API request failed');
+      // Check if response is truly successful
+      if (response.ok) {
+        const result = await response.json();
+        if (result.success) {
+          success = true;
+          alert("Message sent successfully! I'll get back to you within 24 hours.");
+          e.currentTarget.reset();
+        } else {
+          throw new Error(result.message || 'API returned error');
+        }
+      } else {
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
-
-      // Success case - show alert and clear form
-      alert("Message sent successfully! I'll get back to you within 24 hours.");
-      e.currentTarget.reset();
       
     } catch (error) {
-      // Error case - show error alert
-      alert("Failed to send message. Please try again.");
+      console.error('Form submission error:', error);
+      // Only show error if we haven't already shown success
+      if (!success) {
+        alert("Failed to send message. Please try again.");
+      }
     } finally {
       setIsSubmitting(false);
     }
