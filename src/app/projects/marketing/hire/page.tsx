@@ -22,9 +22,43 @@ export default function HireMarketingManagement() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Your marketing management request has been submitted. We'll contact you within 24 hours!");
+    setIsSubmitting(true);
+    
+    try {
+      const response = await fetch('/api/marketing-apply', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(form),
+      });
+
+      if (response.ok) {
+        alert("Your marketing management request has been submitted. We'll contact you within 24 hours!");
+        setForm({
+          name: "",
+          email: "",
+          phone: "",
+          clientType: "",
+          socialMedia: "",
+          currentFollowers: "",
+          goals: "",
+          budget: "",
+          timeline: "",
+          message: "",
+        });
+      } else {
+        alert("Failed to submit form. Please try again.");
+      }
+    } catch (error) {
+      alert("Failed to submit form. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -223,11 +257,12 @@ export default function HireMarketingManagement() {
             </div>
           </div>
 
-          <button
+                    <button
             type="submit"
-            className="w-full py-4 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold hover:from-purple-700 hover:to-pink-700 transition text-lg shadow-lg"
+            disabled={isSubmitting}
+            className="w-full py-4 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold hover:from-purple-700 hover:to-pink-700 transition text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Apply for Management Services
+            {isSubmitting ? 'Submitting...' : 'Apply for Management Services'}
           </button>
 
           <p className="text-gray-400 text-center text-sm">
