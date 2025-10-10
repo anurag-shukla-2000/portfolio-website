@@ -1,12 +1,48 @@
 "use client";
 
+import { useState } from "react";
+
 export default function Contact() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    const formData = new FormData(e.currentTarget);
+    
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.get('name'),
+          email: formData.get('email'),
+          message: formData.get('message'),
+        }),
+      });
+
+      if (response.ok) {
+        alert("Message sent successfully! I'll get back to you within 24 hours.");
+        e.currentTarget.reset();
+      } else {
+        alert("Failed to send message. Please try again.");
+      }
+    } catch (error) {
+      alert("Failed to send message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <section id="contact" className="py-20 bg-white text-gray-900 border-t border-gray-100">
       <div className="max-w-4xl mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-4">Let's Work Together</h2>
+          <h2 className="text-3xl font-bold mb-4">Let&apos;s Work Together</h2>
           <p className="text-gray-600 max-w-2xl mx-auto">
             Get in touch and discuss what you need.
           </p>
@@ -16,11 +52,7 @@ export default function Contact() {
           {/* Contact Form */}
           <div className="bg-gray-50 rounded-2xl p-8 border border-gray-200">
             <h3 className="text-xl font-semibold mb-6 text-gray-900">Send a Message</h3>
-            <form
-              action="https://formspree.io/f/YOUR_FORM_ID"
-              method="POST"
-              className="space-y-6"
-            >
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <input
                   type="text"
@@ -50,9 +82,10 @@ export default function Contact() {
               </div>
               <button
                 type="submit"
-                className="w-full bg-black text-white font-medium py-4 rounded-lg hover:bg-gray-800 transition-colors shadow-sm"
+                disabled={isSubmitting}
+                className="w-full bg-black text-white font-medium py-4 rounded-lg hover:bg-gray-800 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Send Message
+                {isSubmitting ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           </div>
