@@ -6,36 +6,37 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    const formData = new FormData(e.currentTarget);
-    
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: formData.get('name'),
-          email: formData.get('email'),
-          message: formData.get('message'),
-        }),
-      });
+  e.preventDefault();
+  setIsSubmitting(true);
+  
+  const formData = new FormData(e.currentTarget);
+  
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name: formData.get('name'),
+        email: formData.get('email'),
+        message: formData.get('message'),
+      }),
+    });
 
-      if (response.ok) {
-        alert("Message sent successfully! I'll get back to you within 24 hours.");
-        e.currentTarget.reset();
-      } else {
-        alert("Failed to send message. Please try again.");
-      }
-    } catch (error) {
+    if (response.ok) {
+      alert("Message sent successfully! I'll get back to you within 24 hours.");
+      e.currentTarget.reset();
+      return; // ← THIS FIXES THE DOUBLE ALERT
+    } else {
       alert("Failed to send message. Please try again.");
-    } finally {
-      setIsSubmitting(false);
     }
-  };
+  } catch (error) {
+    alert("Failed to send message. Please try again.");
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
   return (
     <section id="contact" className="py-20 bg-white text-gray-900 border-t border-gray-100">
