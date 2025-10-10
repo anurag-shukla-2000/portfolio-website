@@ -1,0 +1,125 @@
+"use client";
+
+export default function Contact() {
+  return (
+    <section id="contact" className="py-20 bg-white text-gray-900 border-t border-gray-100">
+      <div className="max-w-4xl mx-auto px-6">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold mb-4">Let's Work Together</h2>
+          <p className="text-gray-600 max-w-2xl mx-auto">
+            Get in touch and discuss what you need.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+          {/* Contact Form */}
+          <div className="bg-gray-50 rounded-2xl p-8 border border-gray-200">
+            <h3 className="text-xl font-semibold mb-6 text-gray-900">Send a Message</h3>
+            <form
+              action="https://formspree.io/f/YOUR_FORM_ID"
+              method="POST"
+              className="space-y-6"
+            >
+              <div>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Your Name"
+                  required
+                  className="w-full p-4 bg-white rounded-lg border border-gray-300 focus:outline-none focus:border-gray-500 transition-colors"
+                />
+              </div>
+              <div>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="your.email@example.com"
+                  required
+                  className="w-full p-4 bg-white rounded-lg border border-gray-300 focus:outline-none focus:border-gray-500 transition-colors"
+                />
+              </div>
+              <div>
+                <textarea
+                  name="message"
+                  placeholder="Tell me about your project, timeline, and budget..."
+                  rows={5}
+                  required
+                  className="w-full p-4 bg-white rounded-lg border border-gray-300 focus:outline-none focus:border-gray-500 transition-colors resize-none"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full bg-black text-white font-medium py-4 rounded-lg hover:bg-gray-800 transition-colors shadow-sm"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+
+          {/* Platform Links & Info */}
+          <div className="space-y-8">
+            {/* Quick Contact */}
+            <div>
+              <h3 className="text-xl font-semibold mb-4 text-gray-900">Hire Me On</h3>
+              <div className="space-y-4">
+                <a
+                  href="https://www.upwork.com/freelancers/~0145b31a2d167c0405"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center p-4 bg-white rounded-lg border border-gray-200 hover:border-gray-300 transition-colors group"
+                >
+                  <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center mr-4">
+                    <span className="text-white font-bold text-sm">UW</span>
+                  </div>
+                  <div>
+                    <div className="font-semibold text-gray-900 group-hover:text-orange-600 transition-colors">
+                      Upwork
+                    </div>
+                    <div className="text-sm text-gray-600">Professional freelance platform</div>
+                  </div>
+                </a>
+                
+                <a
+                  href="https://www.fiverr.com/anurag_shukla__"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center p-4 bg-white rounded-lg border border-gray-200 hover:border-gray-300 transition-colors group"
+                >
+                  <div className="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center mr-4">
+                    <span className="text-white font-bold text-sm">FI</span>
+                  </div>
+                  <div>
+                    <div className="font-semibold text-gray-900 group-hover:text-green-600 transition-colors">
+                      Fiverr
+                    </div>
+                    <div className="text-sm text-gray-600">Quick project-based work</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            {/* Response Info */}
+            <div className="bg-blue-50 rounded-xl p-6 border border-blue-200">
+              <h4 className="font-semibold text-blue-900 mb-2">What to Expect</h4>
+              <ul className="text-sm text-blue-800 space-y-2">
+                <li className="flex items-center">
+                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-3"></div>
+                  Response within 24 hours
+                </li>
+                <li className="flex items-center">
+                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-3"></div>
+                  Free initial consultation
+                </li>
+                <li className="flex items-center">
+                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mr-3"></div>
+                  Transparent pricing & timeline
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

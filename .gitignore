@@ -1,0 +1,60 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# ========== DEPENDENCIES ==========
+/node_modules/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+/.pnpm-store/
+
+# ========== NEXT.JS ==========
+/.next/
+/out/
+/next-env.d.ts
+
+# ========== PRODUCTION BUILDS ==========
+/build
+/dist
+
+# ========== ENVIRONMENT VARIABLES ==========
+.env*
+!.env.example
+
+# ========== DEBUG LOGS ==========
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ========== TESTING ==========
+/coverage
+/.nyc_output
+
+# ========== IDE & EDITOR ==========
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ========== OPERATING SYSTEM ==========
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ========== TYPESCRIPT ==========
+*.tsbuildinfo
+
+# ========== VERCEL ==========
+.vercel
+
+# ========== MISCELLANEOUS ==========
+*.pem
+*.log
