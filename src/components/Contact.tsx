@@ -13,7 +13,8 @@ export default function Contact() {
     
     setIsSubmitting(true);
     
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
     const formDataObject = {
       name: formData.get('name'),
       email: formData.get('email'),
@@ -37,7 +38,19 @@ export default function Contact() {
         if (result.success) {
           success = true;
           alert("Message sent successfully! I'll get back to you within 24 hours.");
-          e.currentTarget.reset();
+          
+          // CLEAR THE FORM - Multiple methods to ensure it works
+          form.reset(); // Method 1: Reset the entire form
+          
+          // Method 2: Manually clear each field as backup
+          const nameInput = form.querySelector('[name="name"]') as HTMLInputElement;
+          const emailInput = form.querySelector('[name="email"]') as HTMLInputElement;
+          const messageInput = form.querySelector('[name="message"]') as HTMLTextAreaElement;
+          
+          if (nameInput) nameInput.value = '';
+          if (emailInput) emailInput.value = '';
+          if (messageInput) messageInput.value = '';
+          
         } else {
           throw new Error(result.message || 'API returned error');
         }
