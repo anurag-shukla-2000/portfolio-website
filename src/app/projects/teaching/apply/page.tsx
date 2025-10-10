@@ -15,9 +15,41 @@ export default function TeachingApply() {
     message: "" 
   });
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    alert("Thank you! I'll contact you within 24 hours to schedule your session.");
+    setIsSubmitting(true);
+    
+    try {
+      const response = await fetch('/api/teaching-apply', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(form),
+      });
+
+      if (response.ok) {
+        alert("Thank you! I'll contact you within 24 hours to schedule your session.");
+        setForm({ 
+          name: "", 
+          email: "", 
+          phone: "",
+          subject: "", 
+          experience: "",
+          goals: "",
+          preferredTime: "",
+          message: "" 
+        });
+      } else {
+        alert("Failed to submit form. Please try again.");
+      }
+    } catch (error) {
+      alert("Failed to submit form. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (
@@ -197,13 +229,14 @@ export default function TeachingApply() {
             </div>
 
             {/* Submit Button */}
-            <motion.button
+                        <motion.button
               type="submit"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full bg-black text-white font-medium py-3 rounded-lg hover:bg-gray-800 transition-all duration-300 shadow-sm"
+              disabled={isSubmitting}
+              whileHover={!isSubmitting ? { scale: 1.02 } : {}}
+              whileTap={!isSubmitting ? { scale: 0.98 } : {}}
+              className="w-full bg-black text-white font-medium py-3 rounded-lg hover:bg-gray-800 transition-all duration-300 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Book Free Trial Session
+              {isSubmitting ? 'Submitting...' : 'Book Free Trial Session'}
             </motion.button>
 
             <p className="text-center text-gray-500 text-sm">
