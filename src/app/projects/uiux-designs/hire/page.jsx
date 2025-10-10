@@ -15,10 +15,38 @@ export default function HireForDesignWork() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert("Form submitted successfully! I’ll get back to you shortly.");
-    // You can later integrate with backend or email API here
+    setIsSubmitting(true);
+    
+    try {
+      const response = await fetch('/api/design-hire', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        alert("Form submitted successfully! I'll get back to you shortly.");
+        setFormData({
+          name: "",
+          email: "",
+          projectType: "",
+          budget: "",
+          message: "",
+        });
+      } else {
+        alert("Failed to submit form. Please try again.");
+      }
+    } catch (error) {
+      alert("Failed to submit form. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -103,12 +131,12 @@ export default function HireForDesignWork() {
               className="w-full p-3 bg-neutral-800 rounded-lg text-white border border-neutral-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
             ></textarea>
           </div>
-
           <button
             type="submit"
-             className="w-full py-4 rounded-lg bg-gradient-to-r from-blue-600 to-gray-600 text-white font-semibold hover:from-blue-700 hover:to-gray-700 transition text-lg shadow-lg"
+            disabled={isSubmitting}
+            className="w-full py-4 rounded-lg bg-gradient-to-r from-blue-600 to-gray-600 text-white font-semibold hover:from-blue-700 hover:to-gray-700 transition text-lg shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Submit Request
+            {isSubmitting ? 'Submitting...' : 'Submit Request'}
           </button>
         </form>
       </div>
